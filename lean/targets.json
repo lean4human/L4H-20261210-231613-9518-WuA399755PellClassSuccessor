@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-231613-9518-WuA399755PellClassSuccessor",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $k$, put $D=k^2+1$. An integral solution is a pair $(x,y)\\in\\mathbb{Z}^2$ satisfying\n$$x^2-Dy^2=D.$$\nTwo integral solutions $(x,y)$ and $(r,s)$ belong to the same class if there are $u,v\\in\\mathbb{Z}$ with\n$$u^2-Dv^2=1,\\qquad x=ru+Dsv,\\qquad y=rv+su.$$\nWrite $C(k)$ for the assertion that there exist two integral solutions belonging to different classes. This is membership of $k$ in OEIS A399755 under the convention of one fundamental representative per class.\n\nA square partner of $k$ is a natural number $m>k$ for which $(k^2+1)(m^2+1)$ is a perfect square. Write $P(k,m)$ for this condition. Prove the full conjecture, including existence and the minimum property of the companion sequence A399491:\n$$\\forall k\\in\\mathbb{N},\\ k>0\\ \\Longrightarrow\\ \\exists m\\in\\mathbb{N},$$\n$$P(k,m)\\ \\land\\ \\bigl(\\forall n\\in\\mathbb{N},\\ P(k,n)\\Rightarrow m\\le n\\bigr)\\ \\land\\ \\bigl(m<4k^3+3k\\iff C(k)\\bigr).$$\nThus the same least square partner $m=A399491(k)$ satisfies the strict cubic inequality exactly when the generalized Pell equation has more than one fundamental solution class.",
+          "title": "Wu’s OEIS A399755 conjecture on Pell classes and least square partners",
+          "value": "The conjecture connects a minimum in an integer sequence to the multiplicity of generalized Pell solution classes. Its uniform resolution establishes the minimum for every positive parameter and exactly characterizes when the least square partner lies strictly below the cubic bound."
+        },
+        "zh": {
+          "statement": "对每个正整数 $k$，记 $D=k^2+1$。整数解是满足\n$$x^2-Dy^2=D$$\n的整数对 $(x,y)\\in\\mathbb{Z}^2$。若存在 $u,v\\in\\mathbb{Z}$ 使得\n$$u^2-Dv^2=1,\\qquad x=ru+Dsv,\\qquad y=rv+su,$$\n则两个整数解 $(x,y)$ 与 $(r,s)$ 属于同一解类。以 $C(k)$ 表示存在两个分属不同解类的整数解这一命题。按每个解类选取一个基本代表的约定，这等价于 $k$ 是 OEIS A399755 数列的项。\n\n若自然数 $m>k$ 且 $(k^2+1)(m^2+1)$ 为完全平方数，则称 $m$ 为 $k$ 的平方伙伴，以 $P(k,m)$ 表示该条件。证明原猜想，并明确其配套数列 A399491 的最小伙伴存在性及最小性：\n$$\\forall k\\in\\mathbb{N},\\ k>0\\ \\Longrightarrow\\ \\exists m\\in\\mathbb{N},$$\n$$P(k,m)\\ \\land\\ \\bigl(\\forall n\\in\\mathbb{N},\\ P(k,n)\\Rightarrow m\\le n\\bigr)\\ \\land\\ \\bigl(m<4k^3+3k\\iff C(k)\\bigr).$$\n也就是说，同一个最小平方伙伴 $m=A399491(k)$ 满足严格三次不等式，当且仅当该广义佩尔方程有多于一个基本解类。",
+          "title": "Wu 的 OEIS A399755 猜想：佩尔方程解类与最小平方伙伴",
+          "value": "该猜想将整数数列中的最小值与广义佩尔方程解类的多重性联系起来。其统一解答对每个正整数参数建立最小伙伴的存在性，并精确刻画最小平方伙伴严格小于三次界的条件。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Chai Wah Wu"
+        ],
+        "locator": "OEIS A399755, COMMENTS, third paragraph (explicit conjecture), and AUTHOR, September 10, 2026.",
+        "path": "README.md",
+        "prior_credit": "Chai Wah Wu proposed the conjecture in OEIS A399755. The companion A399491 supplies the least-partner definition. John P. Robertson’s 2004 article describes the integral class relation. Trureturing supplies the complete prior Lean proof at its fixed revision.",
+        "revision": "c435e6dabed5e90db1060333f98b07264cf2dc25",
+        "sha256": "4b5012f5bf77793baeb1ee3d9cd94921c01039a646f9a4a7dedb7a000b9eb7cb"
+      },
+      "state": "preparing",
+      "target_digest": "bc226ca43877fbccf81e667f4eb29cf167e6ccbfff24c61c0e2d8bf1bb03ad61"
+    }
+  }
 }
