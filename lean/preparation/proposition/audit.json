@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The theorem starts at one and the parameter may have square factors. Its definition also makes sense at zero.",
+      "clause": "parameter",
+      "conclusion": "The parameter equals the square of the input plus one, the coefficient in the OEIS sequence name.",
+      "definitions": "The natural input is cast to an integer before squaring and adding one, giving the integer coefficient.",
+      "dependencies": "The parameter uses the natural-to-integer inclusion, squaring and addition. It appears in the solution and unit predicates.",
+      "hypotheses": "Strict positivity is imposed in the final proposition. It is the only hypothesis on the input.",
+      "nonvacuity": "Every positive natural input determines an integer parameter of at least two.",
+      "quantifiers": "The outer claim ranges over all natural numbers. The parameter definition is available for every natural input.",
+      "scope_and_credit": "Wu’s A399755 name supplies the coefficient. Trureturing records its integer type in Blueprint Definition 1.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Negative and zero coordinates are permitted by the domain. The equation determines which pairs satisfy it.",
+      "clause": "integral-solutions",
+      "conclusion": "The square of the first coordinate minus the discriminant times the square of the second coordinate equals the discriminant.",
+      "definitions": "Distributing the source product and moving its constant term to the right gives the norm equation in the frozen manuscript.",
+      "dependencies": "The equation uses integer arithmetic and the parameter definition. The base solution is an identity recorded in the OEIS comments.",
+      "hypotheses": "The relation uses arbitrary integral coordinates and the discriminant defined from the same input.",
+      "nonvacuity": "The source gives the discriminant paired with the input as a base solution, so there is an existing class.",
+      "quantifiers": "The solution predicate takes an arbitrary pair of integers for each natural input. Both pairs in the class assertion use it.",
+      "scope_and_credit": "The equation is Wu’s sequence-name equation rearranged. Blueprint Definition 1.2 records the matching Lean predicate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The unit with first coordinate minus one and second coordinate zero implements simultaneous negation. The norm restriction still governs individual sign changes.",
+      "clause": "integral-unit-equivalence",
+      "conclusion": "All three equations are required for the witnesses. The unit with the second coordinate negated gives the inverse action.",
+      "definitions": "The norm equation and both coordinate identities encode multiplication of the second solution by an integral unit of norm one.",
+      "dependencies": "The relation uses the integer discriminant and the integral norm-one convention described in Robertson’s section on the structure of solutions.",
+      "hypotheses": "The class interpretation concerns solutions of the same norm equation. The two solution predicates are stated where different classes are quantified.",
+      "nonvacuity": "The unit with first coordinate one and second coordinate zero sends every solution to itself.",
+      "quantifiers": "For any two integral solution pairs, the unit action asks for two integer witnesses for the same discriminant.",
+      "scope_and_credit": "Robertson supplies class terminology. Wu’s OEIS entry uses fundamental solutions, and Trureturing formalizes the integral action in Blueprint Definition 1.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A pair and its simultaneous negation lie in one class. Distinct coordinate pairs require an actual class comparison.",
+      "clause": "multiple-classes",
+      "conclusion": "At least two classes exist exactly when two solution pairs cannot be connected by the integral norm-one action.",
+      "definitions": "The assertion conjoins both solution predicates with negation of the existence of a unit carrying one pair to the other.",
+      "dependencies": "The assertion uses the integral solution and unit predicates and allows arbitrary class representatives.",
+      "hypotheses": "Both pairs solve the same equation. The coordinate quantifiers permit representatives of either sign.",
+      "nonvacuity": "The base solution supplies one class and the source examples at seven and thirty-eight illustrate more than one class.",
+      "quantifiers": "Four integral coordinates are existentially quantified, giving two pairs for one fixed natural input.",
+      "scope_and_credit": "Membership concerns the input itself as a term of Wu’s A399755. Blueprint Definition 1.4 expresses this through different classes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A candidate equal to the input is excluded even when its product is a square. Each admissible product is positive.",
+      "clause": "admissible-partner",
+      "conclusion": "The first two conjuncts express the predicate called P in the manuscript. The following conjunct expresses minimality.",
+      "definitions": "The first two conjuncts are strict enlargement and the natural perfect-square predicate for the product of the incremented squares.",
+      "dependencies": "The Lean predicate uses natural-number IsSquare. The A399491 link title in the primary OEIS entry gives the product and the strict order.",
+      "hypotheses": "A candidate is strictly larger than the input and satisfies the square condition. Positivity of the input is imposed by the final proposition.",
+      "nonvacuity": "The fixed upstream theorem establishes admissibility of the cubic endpoint at every positive input, furnishing a candidate for the minimum.",
+      "quantifiers": "For a fixed natural input the candidate partner and its square witness are natural numbers.",
+      "scope_and_credit": "The A399491 companion definition supplies the larger square-partner condition. Blueprint Definition 1.5 makes it explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The implication includes the witness itself as a competitor. Strict enlargement excludes indices at most the input, and two minima coincide by antisymmetry.",
+      "clause": "existence-and-leastness",
+      "conclusion": "The existential witness is attained and is the global minimum over all partners. This same witness is used in the strict criterion.",
+      "definitions": "The witness must be a partner and must be at most every index that is strictly larger than the input and gives a square product.",
+      "dependencies": "The frozen target states minimality directly through order comparison. The companion sequence definition selects this minimum.",
+      "hypotheses": "Every eligible input is positive. The restrictions on a competitor are exactly the hypothesis that it is a square partner.",
+      "nonvacuity": "The theorem asserts existence before imposing minimality. The fixed Blueprint records the cubic endpoint as a partner at every positive input.",
+      "quantifiers": "For each positive natural input there exists a natural partner. A separate universal natural index ranges over every potential competitor.",
+      "scope_and_credit": "The A399491 notation in Wu’s conjecture presupposes the least partner. Trureturing makes totality and the full minimum explicit in Theorem 1.6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at the cubic bound makes the strict comparison false. The endpoint upper bound in the Blueprint supplies the relation to the equality formulation.",
+      "clause": "strict-biconditional",
+      "conclusion": "Strict inequality implies multiple integral-unit classes and multiple classes imply strict inequality for the chosen least partner.",
+      "definitions": "The left side compares the least partner with four times the cube plus three times the input. The right side is the multiple-class predicate.",
+      "dependencies": "The source correspondence uses the A399491 minimum and A399755 membership. The upstream theorem proves the full target proposition.",
+      "hypotheses": "The positive-input condition and the least-partner conjunct apply to both implications, each at the same input.",
+      "nonvacuity": "Partner existence is part of the target and the original OEIS examples give concrete inputs with multiple classes.",
+      "quantifiers": "The strict comparison and class assertion are linked by an equivalence for the same existential witness at every positive input.",
+      "scope_and_credit": "Wu’s third comment in A399755 is the external conjecture. Trureturing’s fixed result is its complete formal solution.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "476187d107e84452c8148ef327badb5d6c5fd5fd55ff56fef9f1585e8a05f6b8",
+  "repository": "lean4human/L4H-20261210-231613-9518-WuA399755PellClassSuccessor",
+  "reviewer_operation": "site-review-YXd5eTWoU1p02PgKT7dUQ2b85pFJg_Pihu_z-OL-kAk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The A399755 name, third comment and A399491 link title fix the equation, the membership test, least-partner definition and both directions of the conjecture. The frozen manuscript and Lean retain arbitrary positive inputs, the integral norm-one action, a natural square witness, global leastness and the same witness in the strict comparison. The other A399755 comments give the base solution and equality assertion for a nonmember. The companion entry’s equality converse is recorded separately in the fixed dossier and concerns a direction of the same criterion.",
+  "source_digest": "4b5012f5bf77793baeb1ee3d9cd94921c01039a646f9a4a7dedb7a000b9eb7cb",
+  "target_id": "proposition"
+}

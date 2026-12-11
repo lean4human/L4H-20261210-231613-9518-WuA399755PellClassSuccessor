@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $k$, put $D=k^2+1$.",
+      "id": "parameter",
+      "lean_fragment": "def pellClassDiscriminant (k : ℕ) : ℤ := (k : ℤ)^2 + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $k$, put $D=k^2+1$. An integral solution is a pair $(x,y)\\in\\mathbb{Z}^2$ satisfying\n$$x^2-Dy^2=D.$$",
+      "id": "integral-solutions",
+      "lean_fragment": "def pellClassSol (k : ℕ) (x y : ℤ) : Prop :=\n  x^2 - pellClassDiscriminant k * y^2 = pellClassDiscriminant k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two integral solutions $(x,y)$ and $(r,s)$ belong to the same class if there are $u,v\\in\\mathbb{Z}$ with\n$$u^2-Dv^2=1,\\qquad x=ru+Dsv,\\qquad y=rv+su.$$",
+      "id": "integral-unit-equivalence",
+      "lean_fragment": "def pellClassSameClass (k : ℕ) (x y r s : ℤ) : Prop :=\n  ∃ u v : ℤ,\n    u^2 - pellClassDiscriminant k * v^2 = 1 ∧\n    x = r*u + pellClassDiscriminant k*s*v ∧\n    y = r*v + s*u",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $C(k)$ for the assertion that there exist two integral solutions belonging to different classes. This is membership of $k$ in OEIS A399755 under the convention of one fundamental representative per class.",
+      "id": "multiple-classes",
+      "lean_fragment": "def pellClassMultipleClasses (k : ℕ) : Prop :=\n  ∃ x y r s : ℤ,\n    pellClassSol k x y ∧ pellClassSol k r s ∧ ¬ pellClassSameClass k x y r s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A square partner of $k$ is a natural number $m>k$ for which $(k^2+1)(m^2+1)$ is a perfect square. Write $P(k,m)$ for this condition.",
+      "id": "admissible-partner",
+      "lean_fragment": "  k < m ∧ IsSquare ((k^2 + 1)*(m^2 + 1)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A square partner of $k$ is a natural number $m>k$ for which $(k^2+1)(m^2+1)$ is a perfect square. Write $P(k,m)$ for this condition. Prove the full conjecture, including existence and the minimum property of the companion sequence A399491:\n$$\\forall k\\in\\mathbb{N},\\ k>0\\ \\Longrightarrow\\ \\exists m\\in\\mathbb{N},$$\n$$P(k,m)\\ \\land\\ \\bigl(\\forall n\\in\\mathbb{N},\\ P(k,n)\\Rightarrow m\\le n\\bigr)\\ \\land\\ \\bigl(m<4k^3+3k\\iff C(k)\\bigr).$$",
+      "id": "existence-and-leastness",
+      "lean_fragment": "def pellClassNextSquarePartner (k m : ℕ) : Prop :=\n  k < m ∧ IsSquare ((k^2 + 1)*(m^2 + 1)) ∧\n    ∀ n : ℕ, k < n → IsSquare ((k^2 + 1)*(n^2 + 1)) → m ≤ n\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 0 < k →\n    ∃ m : ℕ, pellClassNextSquarePartner k m ∧\n      (m < 4*k^3 + 3*k ↔ pellClassMultipleClasses k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\forall k\\in\\mathbb{N},\\ k>0\\ \\Longrightarrow\\ \\exists m\\in\\mathbb{N},$$\n$$P(k,m)\\ \\land\\ \\bigl(\\forall n\\in\\mathbb{N},\\ P(k,n)\\Rightarrow m\\le n\\bigr)\\ \\land\\ \\bigl(m<4k^3+3k\\iff C(k)\\bigr).$$\nThus the same least square partner $m=A399491(k)$ satisfies the strict cubic inequality exactly when the generalized Pell equation has more than one fundamental solution class.",
+      "id": "strict-biconditional",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 0 < k →\n    ∃ m : ℕ, pellClassNextSquarePartner k m ∧\n      (m < 4*k^3 + 3*k ↔ pellClassMultipleClasses k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c435e6dabed5e90db1060333f98b07264cf2dc25",
+  "reading": {
+    "en": {
+      "contribution": "For every positive natural input the statement requires an attained least square partner. That partner is strictly below the stated cubic bound exactly when two integral solutions lie in different classes.",
+      "credit": "Chai Wah Wu posed the conjecture in OEIS entry A399755 in 2026. The companion entry A399491 defines the least square partner. John P. Robertson describes the integral class convention. Trureturing supplies the previous complete Lean proof.",
+      "motivation": "The ordering of square partners gives an arithmetic way to detect when a generalized Pell equation has more than one integral solution class.",
+      "statement": "For each positive integer $k$, put $D=k^2+1$. An integral solution is a pair $(x,y)\\in\\mathbb{Z}^2$ satisfying\n$$x^2-Dy^2=D.$$\nTwo integral solutions $(x,y)$ and $(r,s)$ belong to the same class if there are $u,v\\in\\mathbb{Z}$ with\n$$u^2-Dv^2=1,\\qquad x=ru+Dsv,\\qquad y=rv+su.$$\nWrite $C(k)$ for the assertion that there exist two integral solutions belonging to different classes. This is membership of $k$ in OEIS A399755 under the convention of one fundamental representative per class.\n\nA square partner of $k$ is a natural number $m>k$ for which $(k^2+1)(m^2+1)$ is a perfect square. Write $P(k,m)$ for this condition. Prove the full conjecture, including existence and the minimum property of the companion sequence A399491:\n$$\\forall k\\in\\mathbb{N},\\ k>0\\ \\Longrightarrow\\ \\exists m\\in\\mathbb{N},$$\n$$P(k,m)\\ \\land\\ \\bigl(\\forall n\\in\\mathbb{N},\\ P(k,n)\\Rightarrow m\\le n\\bigr)\\ \\land\\ \\bigl(m<4k^3+3k\\iff C(k)\\bigr).$$\nThus the same least square partner $m=A399491(k)$ satisfies the strict cubic inequality exactly when the generalized Pell equation has more than one fundamental solution class.",
+      "title": "Wu’s OEIS A399755 conjecture on Pell classes and least square partners"
+    },
+    "zh": {
+      "contribution": "命题要求每个正整数都有一个最小平方伙伴。这个伙伴严格小于题述三次界，当且仅当存在两个分属不同解类的整数解。",
+      "credit": "Chai Wah Wu 于 2026 年在 OEIS 条目 A399755 提出猜想。配套条目 A399491 定义最小平方伙伴。John P. Robertson 说明整数解类约定。Trureturing 提供已有的完整 Lean 证明。",
+      "motivation": "平方伙伴的大小关系可以判定广义佩尔方程何时具有多个整数解类。",
+      "statement": "对每个正整数 $k$，记 $D=k^2+1$。整数解是满足\n$$x^2-Dy^2=D$$\n的整数对 $(x,y)\\in\\mathbb{Z}^2$。若存在 $u,v\\in\\mathbb{Z}$ 使得\n$$u^2-Dv^2=1,\\qquad x=ru+Dsv,\\qquad y=rv+su,$$\n则两个整数解 $(x,y)$ 与 $(r,s)$ 属于同一解类。以 $C(k)$ 表示存在两个分属不同解类的整数解这一命题。按每个解类选取一个基本代表的约定，这等价于 $k$ 是 OEIS A399755 数列的项。\n\n若自然数 $m>k$ 且 $(k^2+1)(m^2+1)$ 为完全平方数，则称 $m$ 为 $k$ 的平方伙伴，以 $P(k,m)$ 表示该条件。证明原猜想，并明确其配套数列 A399491 的最小伙伴存在性及最小性：\n$$\\forall k\\in\\mathbb{N},\\ k>0\\ \\Longrightarrow\\ \\exists m\\in\\mathbb{N},$$\n$$P(k,m)\\ \\land\\ \\bigl(\\forall n\\in\\mathbb{N},\\ P(k,n)\\Rightarrow m\\le n\\bigr)\\ \\land\\ \\bigl(m<4k^3+3k\\iff C(k)\\bigr).$$\n也就是说，同一个最小平方伙伴 $m=A399491(k)$ 满足严格三次不等式，当且仅当该广义佩尔方程有多于一个基本解类。",
+      "title": "Wu 的 OEIS A399755 猜想：佩尔方程解类与最小平方伙伴"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-231613-9518-WuA399755PellClassSuccessor",
+  "review_scope": {
+    "boundary_cases": "The positive-input restriction excludes zero. Equal candidate and input are excluded by strict enlargement. Equality with the cubic bound is outside strict inequality. The unit of minus one preserves a class under simultaneous negation.",
+    "correspondence": {
+      "conclusion": "There exists an attained least square partner at every positive input. This very partner lies strictly below the cubic bound exactly when the equation has multiple solution classes.",
+      "correspondence": "Unfolding the least-partner predicate gives admissibility and comparison with every admissible index. Unfolding the class predicate gives two solutions with no connecting integral norm-one unit.",
+      "definitions": "The rearranged Pell equation, integral norm-one equivalence, multiple classes and the least larger square partner agree with the frozen manuscript and corresponding Lean declarations.",
+      "hypotheses": "The main quantifier covers all positive natural inputs. Partner indices and square witnesses are natural. Solution and unit coordinates are integral and the discriminant may have square factors.",
+      "reviewer": "site-review-YXd5eTWoU1p02PgKT7dUQ2b85pFJg_Pihu_z-OL-kAk",
+      "scope": "The target formalizes the complete A399755 conjecture with the totality implicit in its companion sequence. The A399491 equality converse is a related direction covered by the criterion.",
+      "source_statement": "Wu’s third comment in A399755 asks for the strict cubic criterion for membership. The sequence name defines membership and the A399491 link defines the least square partner."
+    },
+    "dependencies": "The original OEIS entry supplies the question and companion definition. Robertson supplies the class convention. The fixed Trureturing theorem proves the entire frozen proposition and is the prior-solution citation.",
+    "domains": "The input, partners, comparison index and square witnesses use natural numbers. The discriminant, all solution coordinates and unit coordinates use integers.",
+    "nonvacuity": "The proposition provides the least partner as an existential witness with the required admissibility condition. The source also records a base solution for every positive input.",
+    "preparer": "site-publication-c435e6dabed5e90db1060333f98b07264cf2dc25",
+    "reviewer": "site-review-YXd5eTWoU1p02PgKT7dUQ2b85pFJg_Pihu_z-OL-kAk",
+    "source_sha256": "4b5012f5bf77793baeb1ee3d9cd94921c01039a646f9a4a7dedb7a000b9eb7cb",
+    "target_digest": "bc226ca43877fbccf81e667f4eb29cf167e6ccbfff24c61c0e2d8bf1bb03ad61"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Chai Wah Wu"
+    ],
+    "locator": "OEIS A399755, COMMENTS, third paragraph (explicit conjecture), and AUTHOR, September 10, 2026.",
+    "path": "README.md",
+    "prior_credit": "Chai Wah Wu proposed the conjecture in OEIS A399755. The companion A399491 supplies the least-partner definition. John P. Robertson’s 2004 article describes the integral class relation. Trureturing supplies the complete prior Lean proof at its fixed revision.",
+    "revision": "c435e6dabed5e90db1060333f98b07264cf2dc25",
+    "sha256": "4b5012f5bf77793baeb1ee3d9cd94921c01039a646f9a4a7dedb7a000b9eb7cb"
+  },
+  "source_digest": "4b5012f5bf77793baeb1ee3d9cd94921c01039a646f9a4a7dedb7a000b9eb7cb",
+  "sources": {
+    "README.md": {
+      "sha256": "4b5012f5bf77793baeb1ee3d9cd94921c01039a646f9a4a7dedb7a000b9eb7cb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Group.Even\nimport Mathlib.Algebra.Order.Ring.Abs\nimport Mathlib.Data.Nat.Find\nimport Mathlib.Tactic.NormNum\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.Positivity\nimport Mathlib.Tactic.LinearCombination\n\ndef pellClassDiscriminant (k : ℕ) : ℤ := (k : ℤ)^2 + 1\n\ndef pellClassSol (k : ℕ) (x y : ℤ) : Prop :=\n  x^2 - pellClassDiscriminant k * y^2 = pellClassDiscriminant k\n\ndef pellClassSameClass (k : ℕ) (x y r s : ℤ) : Prop :=\n  ∃ u v : ℤ,\n    u^2 - pellClassDiscriminant k * v^2 = 1 ∧\n    x = r*u + pellClassDiscriminant k*s*v ∧\n    y = r*v + s*u\n\ndef pellClassMultipleClasses (k : ℕ) : Prop :=\n  ∃ x y r s : ℤ,\n    pellClassSol k x y ∧ pellClassSol k r s ∧ ¬ pellClassSameClass k x y r s\n\ndef pellClassNextSquarePartner (k m : ℕ) : Prop :=\n  k < m ∧ IsSquare ((k^2 + 1)*(m^2 + 1)) ∧\n    ∀ n : ℕ, k < n → IsSquare ((k^2 + 1)*(n^2 + 1)) → m ≤ n\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 0 < k →\n    ∃ m : ℕ, pellClassNextSquarePartner k m ∧\n      (m < 4*k^3 + 3*k ↔ pellClassMultipleClasses k)\n",
+    "state": "preparing",
+    "target_digest": "bc226ca43877fbccf81e667f4eb29cf167e6ccbfff24c61c0e2d8bf1bb03ad61"
+  },
+  "target_id": "proposition"
+}

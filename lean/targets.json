@@ -24,6 +24,30 @@
           "value": "该猜想将整数数列中的最小值与广义佩尔方程解类的多重性联系起来。其统一解答对每个正整数参数建立最小伙伴的存在性，并精确刻画最小平方伙伴严格小于三次界的条件。"
         }
       },
+      "review": {
+        "boundary_cases": "The positive-input restriction excludes zero. Equal candidate and input are excluded by strict enlargement. Equality with the cubic bound is outside strict inequality. The unit of minus one preserves a class under simultaneous negation.",
+        "correspondence": {
+          "conclusion": "There exists an attained least square partner at every positive input. This very partner lies strictly below the cubic bound exactly when the equation has multiple solution classes.",
+          "correspondence": "Unfolding the least-partner predicate gives admissibility and comparison with every admissible index. Unfolding the class predicate gives two solutions with no connecting integral norm-one unit.",
+          "definitions": "The rearranged Pell equation, integral norm-one equivalence, multiple classes and the least larger square partner agree with the frozen manuscript and corresponding Lean declarations.",
+          "hypotheses": "The main quantifier covers all positive natural inputs. Partner indices and square witnesses are natural. Solution and unit coordinates are integral and the discriminant may have square factors.",
+          "reviewer": "site-review-YXd5eTWoU1p02PgKT7dUQ2b85pFJg_Pihu_z-OL-kAk",
+          "scope": "The target formalizes the complete A399755 conjecture with the totality implicit in its companion sequence. The A399491 equality converse is a related direction covered by the criterion.",
+          "source_statement": "Wu’s third comment in A399755 asks for the strict cubic criterion for membership. The sequence name defines membership and the A399491 link defines the least square partner."
+        },
+        "dependencies": "The original OEIS entry supplies the question and companion definition. Robertson supplies the class convention. The fixed Trureturing theorem proves the entire frozen proposition and is the prior-solution citation.",
+        "domains": "The input, partners, comparison index and square witnesses use natural numbers. The discriminant, all solution coordinates and unit coordinates use integers.",
+        "evidence": {
+          "audit_sha256": "5d59f6992c16fca0b275809c00472c25fa376c3de1423de6670366a53fa1d67c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "476187d107e84452c8148ef327badb5d6c5fd5fd55ff56fef9f1585e8a05f6b8"
+        },
+        "nonvacuity": "The proposition provides the least partner as an existential witness with the required admissibility condition. The source also records a base solution for every positive input.",
+        "preparer": "site-publication-c435e6dabed5e90db1060333f98b07264cf2dc25",
+        "reviewer": "site-review-YXd5eTWoU1p02PgKT7dUQ2b85pFJg_Pihu_z-OL-kAk",
+        "source_sha256": "4b5012f5bf77793baeb1ee3d9cd94921c01039a646f9a4a7dedb7a000b9eb7cb",
+        "target_digest": "bc226ca43877fbccf81e667f4eb29cf167e6ccbfff24c61c0e2d8bf1bb03ad61"
+      },
       "source": {
         "authors": [
           "Chai Wah Wu"
@@ -34,7 +58,7 @@
         "revision": "c435e6dabed5e90db1060333f98b07264cf2dc25",
         "sha256": "4b5012f5bf77793baeb1ee3d9cd94921c01039a646f9a4a7dedb7a000b9eb7cb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bc226ca43877fbccf81e667f4eb29cf167e6ccbfff24c61c0e2d8bf1bb03ad61"
     }
   }
